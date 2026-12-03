@@ -3,8 +3,18 @@ import { prisma } from '@/lib/prisma';
 import { sendTelegramMessage } from '@/lib/telegram';
 import { leadSchema } from '@/lib/validations/lead';
 import { createLead } from '@/lib/leads/service';
+import { leadRateLimiter } from '@/lib/rate-limit';
 
 export async function POST(req: Request) {
+  const ip = req.headers.get('x-forwarded-for') || 'unknown';
+  try {
+    await leadRateLimiter.consume(ip);
+  } catch {
+    return NextResponse.json(
+      { error: 'Слишком много заявок. Попробуйте позже.' },
+      { status: 429 }
+    );
+  }
   // Проверяем флаг (в проде заявки могут быть отключены)
   if (process.env.NEXT_PUBLIC_ENABLE_LEADS !== 'true') {
     return NextResponse.json(
