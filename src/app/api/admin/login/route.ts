@@ -2,8 +2,18 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { createSession } from '@/lib/auth';
 import bcrypt from 'bcryptjs';
+import { loginRateLimiter } from '@/lib/rate-limit';
 
 export async function POST(req: Request) {
+  const ip = req.headers.get('x-forwarded-for') || 'unknown';
+  try {
+    await loginRateLimiter.consume(ip);
+  } catch {
+    return NextResponse.json(
+      { error: 'Слишком много попыток входа. Попробуйте через 15 минут.' },
+      { status: 429 }
+    );
+  }
   try {
     const { email, password } = await req.json();
 

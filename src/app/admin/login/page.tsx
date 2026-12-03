@@ -27,7 +27,6 @@ export default function AdminLoginPage() {
         throw new Error(data.error || 'Ошибка входа');
       }
 
-      // Жесткий редирект
       window.location.href = '/admin';
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Неизвестная ошибка');
@@ -37,10 +36,10 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-4">
+    <div className="min-h-screen flex items-center justify-center bg-background px-4 py-8">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md bg-surface p-8 rounded-2xl border border-white/10 space-y-6"
+        className="w-full max-w-md bg-surface p-6 sm:p-8 rounded-2xl border border-white/10 space-y-6"
       >
         <h1 className="text-2xl font-bold text-center">Вход в админку</h1>
 
@@ -51,7 +50,8 @@ export default function AdminLoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="w-full p-4 rounded-xl bg-background border border-white/10 focus:border-primary outline-none"
+            autoComplete="email"
+            className="w-full p-4 rounded-xl bg-background border border-white/10 focus:border-primary outline-none text-base"
           />
           <input
             type="password"
@@ -59,16 +59,17 @@ export default function AdminLoginPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            className="w-full p-4 rounded-xl bg-background border border-white/10 focus:border-primary outline-none"
+            autoComplete="current-password"
+            className="w-full p-4 rounded-xl bg-background border border-white/10 focus:border-primary outline-none text-base"
           />
         </div>
 
-        {error && <p className="text-red-400 text-sm">{error}</p>}
+        {error && <p className="text-red-400 text-sm text-center">{error}</p>}
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-4 rounded-xl bg-primary text-white font-bold hover:bg-primary/90 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+          className="w-full py-4 rounded-xl bg-primary text-white font-bold hover:bg-primary/90 transition-colors disabled:opacity-50 flex items-center justify-center gap-2 text-base"
         >
           {loading ? (
             <><Loader2 className="w-5 h-5 animate-spin" /> Вход...</>
