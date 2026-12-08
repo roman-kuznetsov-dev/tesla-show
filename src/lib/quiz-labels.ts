@@ -5,6 +5,8 @@ export const quizLabels: Record<string, string> = {
   audience: 'Аудитория',
   venue: 'Площадка',
   windows: 'Окна',
+  eventDateExact: 'Точная дата',
+  eventDateMonth: 'Примерный месяц',
 
   wedding: 'Свадьба',
   corporate: 'Корпоратив / Тимбилдинг',

@@ -29,7 +29,7 @@ export async function createLead(data: LeadInput) {
         phone: data.phone,
         date: data.date || null,
         eventType: data.eventType || null,
-        message: data.message || null,
+        message: data.comment || null,
         idempotencyKey: data.idempotencyKey,
         status: 'new',
         
