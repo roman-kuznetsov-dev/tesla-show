@@ -23,30 +23,28 @@ export async function createLead(data: LeadInput) {
 
   // 3. Создаем заявку и ответы в транзакции
   const lead = await prisma.$transaction(async (tx) => {
-    return tx.lead.create({
-      data: {
-        name: data.name,
-        phone: data.phone,
-        date: data.date || null,
-        eventType: data.eventType || null,
-        message: data.comment || null,
-        idempotencyKey: data.idempotencyKey,
-        status: 'new',
-        
-        // Если пришли ответы квиза, создаем их
-        quizAnswers: data.answers ? {
-          create: data.answers.map(ans => ({
-            quizId: quiz.id,
-            questionId: ans.questionId,
-            answer: ans.answer,
-          }))
-        } : undefined,
-      },
-      include: {
-        quizAnswers: true // Возвращаем ответы для Telegram
-      }
-    });
+  return tx.lead.create({
+    data: {
+      name: data.name,
+      phone: data.phone,
+      // ❌ Удаляем date и eventType (их больше нет в схеме)
+      message: data.comment || null, // Сохраняем комментарий
+      idempotencyKey: data.idempotencyKey,
+      status: 'new',
+      
+      quizAnswers: data.answers ? {
+        create: data.answers.map(ans => ({
+          quizId: quiz.id,
+          questionId: ans.questionId,
+          answer: ans.answer,
+        }))
+      } : undefined,
+    },
+    include: {
+      quizAnswers: true
+    }
   });
+});
 
   return { lead, isDuplicate: false };
 }
