@@ -48,12 +48,12 @@ export async function POST(req: Request) {
           .join('\n');
       }
 
-      const telegramText = `
+            const telegramText = `
 <b>🎉 Новая заявка на Тесла-шоу!</b>
 
 <b>Имя:</b> ${lead.name}
 <b>Телефон:</b> ${lead.phone}
-${lead.date ? `<b>Дата:</b> ${lead.date}\n` : ''}${lead.eventType ? `<b>Тип события:</b> ${lead.eventType}\n` : ''}${answersText}
+${lead.message ? `<b>Комментарий:</b> ${lead.message}\n` : ''}${answersText}
 <b>ID заявки:</b> ${lead.id}
       `.trim();
 
